@@ -1,0 +1,36 @@
+#  TSP nel quadrato - parametri "INGENUI"
+#
+#  Questo file NON serve a produrre il risultato migliore, ma a documentare il
+#  fallimento discusso nella Sezione 6 del notebook: mutazioni tutte uguali,
+#  pressione selettiva alta, nessun immigrato. La popolazione collassa in cloni
+#  e l'algoritmo si blocca in un minimo locale.
+#
+#  Confronto con INPUT/input_square.dat: stessa geometria, stesso seme,
+#  stesse citta'. Cambiano solo i parametri dell'algoritmo genetico.
+#
+
+# geometria del problema (identica a input_square.dat) 
+GEOMETRY          square     # circle | square
+N_CITIES          34
+SIZE              1.0        # lato del quadrato (centrato nell'origine)
+LOSS_POWER        1          # 1 -> L^(1) = somma delle distanze
+CANONICAL         1          # impone g_1 < g_{N-1}
+
+# algoritmo genetico: la configurazione "ingenua" 
+N_POP             1000
+N_GEN             2000
+N_ELITE           2
+N_IMMIGRANTS      0          # <-- nessun immigrato: niente cura contro il collasso
+SELECTION_P       3.0        # <-- pressione selettiva alta
+P_CROSS           0.7
+
+#  tutte le mutazioni con la stessa probabilita': l'inversione,
+#     l'unico operatore informato sulla geometria, non e' privilegiata.
+P_MUT_SWAP        0.08
+P_MUT_SHIFT       0.08
+P_MUT_BLOCK       0.08
+P_MUT_INVERSION   0.08
+
+#  numeri casuali e output 
+SEED_LINE         1          # stessa riga di input_square.dat -> stesse citta'
+OUTPUT_DIR        OUTPUT/square_naive

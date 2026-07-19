@@ -1,0 +1,26 @@
+# Esercitazione 10 - 110 capoluoghi di provincia italiani
+# Continenti con MIGRAZIONE ogni 100 generazioni (MPI_Allgather)
+# Stessi iperparametri di input_no_message.dat: l'unica differenza e' N_MIGR,
+# per isolare l'effetto della comunicazione fra continenti.
+
+GEOMETRY           file
+CITY_FILE          INPUT/cap_prov_ita.dat
+N_CITIES           110              # ignorato: viene sovrascritto dal numero di righe di CITY_FILE
+LOSS_POWER         1
+CANONICAL          1
+
+N_POP              2000
+N_GEN              2000
+N_ELITE            100              # 5%
+N_IMMIGRANTS       100              # 5%, stessi valori tarati in ex9
+SELECTION_P        2.0
+P_CROSS            0.7
+P_MUT_SWAP         0.05
+P_MUT_SHIFT        0.05
+P_MUT_BLOCK        0.05
+P_MUT_INVERSION    0.30             # mutazione dominante, come in ex9
+
+N_MIGR             100              # ogni 100 generazioni, scambio dei migliori
+
+SEED_LINE          0                # main.cpp aggiunge il rank: continente r legge la riga r
+OUTPUT_DIR         OUTPUT/message
