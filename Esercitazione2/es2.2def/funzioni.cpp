@@ -40,15 +40,18 @@ void rw_discrete(Random &rnd, int M, int N, int L, int n, int a) {
                 }
                 sum += norm_squared(x[0] - x[3], x[1] - x[4], x[2] - x[5]);
             }
-            ave = sqrt(sum / L);
+            ave = sum / L;
             av2 = ave * ave;
             sum_prog += ave;
             sum_prog2 += av2;
         }
         sum_prog /= double(N);
         sum_prog2 /= double(N);
-        fout << i << " " << sum_prog << " " << error(sum_prog, sum_prog2, N - 1)
-             << '\n';
+        double r2_err = error(sum_prog, sum_prog2, N-1);
+        double rms = sqrt(sum_prog);
+        double rms_err = r2_err / (2. * rms);
+
+        fout << i << " " << rms << " " << rms_err << '\n';
     }
 
     fout.close();
@@ -83,15 +86,18 @@ void rw_continuum(Random &rnd, int M, int N, int L, int n, int a) {
                 }
                 sum += norm_squared(x, y, z);
             }
-            ave = sqrt(sum / L);
+            ave = sum / L;
             av2 = ave * ave;
             sum_prog += ave;
             sum_prog2 += av2;
         }
         sum_prog /= double(N);
         sum_prog2 /= double(N);
-        fout << i << " " << sum_prog << " " << error(sum_prog, sum_prog2, N - 1)
-             << '\n';
+        double r2_err = error(sum_prog, sum_prog2, N-1);
+        double rms = sqrt(sum_prog);
+        double rms_err = r2_err / (2. * rms);
+
+        fout << i << " " << rms << " " << rms_err << '\n';
     }
 
     fout.close();
